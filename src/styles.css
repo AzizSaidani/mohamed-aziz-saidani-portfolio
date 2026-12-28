@@ -125,6 +125,11 @@ a:focus-visible {
   align-items: center;
   padding-block: 3rem 4.5rem;
 }
+.portrait {
+  display: block;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+}
 .lead {
   margin-top: 1.4rem;
   font-size: 1.2rem;
