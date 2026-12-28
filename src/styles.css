@@ -1,0 +1,199 @@
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+
+/* White, canary and pink: the three sheets of a carbonless insurance form. */
+:root {
+  --ink: #22319a;
+  --ink-dark: #151b4d;
+  --ink-faint: #dde2f6;
+  --white: #ffffff;
+  --yellow: #fbe27a;
+  --pink: #f5b3c4;
+  --pink-deep: #c2305b;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 1.5rem;
+}
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink-dark);
+  font:
+    400 1.0625rem/1.6 'Schibsted Grotesk Variable',
+    system-ui,
+    sans-serif;
+}
+.wrap {
+  width: min(100% - 2.5rem, 70rem);
+  margin-inline: auto;
+}
+a {
+  color: var(--ink);
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 3px;
+}
+a:focus-visible {
+  outline: 3px solid var(--pink-deep);
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+p {
+  margin: 0 0 1rem;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+h2 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+}
+h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  background: var(--white);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 1.5rem;
+}
+.bar nav {
+  display: flex;
+  gap: 1.5rem;
+}
+.name {
+  font-weight: 700;
+  text-decoration: none;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 3rem 4.5rem;
+  align-items: start;
+  padding-block: 3.5rem 6rem;
+}
+.lead {
+  margin-top: 1.75rem;
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+.note {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+}
+.sheet {
+  padding-block: 4.5rem 6rem;
+}
+.sheet.yellow {
+  background: var(--yellow);
+}
+.sheet.pink {
+  background: var(--pink);
+}
+/* Each sheet sits a little to the right of the one before, like a pad of copies. */
+.sheet.yellow,
+.sheet.pink {
+  margin-left: clamp(0rem, 3vw, 3rem);
+}
+.section-note {
+  margin-bottom: 2.5rem;
+}
+.project {
+  display: grid;
+  grid-template-columns: 5fr 9fr;
+  gap: 0.75rem 3rem;
+  padding-block: 2.25rem;
+  border-top: 2px solid var(--ink);
+}
+.status {
+  font-weight: 600;
+  margin: 0.25rem 0 0.5rem;
+}
+ul {
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+  max-width: 62ch;
+}
+li + li {
+  margin-top: 0.4rem;
+}
+.tech {
+  margin: 0;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem 4.5rem;
+}
+.roles {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+}
+.roles li {
+  padding-bottom: 1rem;
+}
+dl {
+  margin: 0 0 2.25rem;
+}
+dt {
+  font-weight: 700;
+  color: var(--ink);
+}
+dd {
+  margin: 0 0 1rem;
+}
+.columns h3 {
+  margin-bottom: 0.35rem;
+}
+.email {
+  max-width: none;
+  font-size: clamp(1.4rem, 3.6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 56rem) {
+  .hero,
+  .columns,
+  .project {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding-block: 2rem 4rem;
+  }
+}

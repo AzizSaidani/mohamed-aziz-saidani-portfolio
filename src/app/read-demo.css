@@ -1,0 +1,83 @@
+:host {
+  display: block;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+legend {
+  padding: 0;
+  font-weight: 600;
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 1.25rem;
+}
+label {
+  position: relative;
+  cursor: pointer;
+}
+input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+label span {
+  display: block;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--ink);
+  background: var(--white);
+  font-weight: 600;
+}
+input:checked + span {
+  background: var(--ink);
+  color: var(--white);
+}
+input:focus-visible + span {
+  outline: 3px solid var(--pink-deep);
+  outline-offset: 3px;
+}
+.records {
+  display: grid;
+  grid-template-columns: repeat(30, 1fr);
+  gap: 3px;
+}
+.records i {
+  aspect-ratio: 1.5;
+  background: var(--ink-faint);
+}
+.records i.read {
+  background: var(--ink);
+}
+.result {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0 1.25rem;
+  align-items: start;
+  margin: 1.1rem 0 0;
+  min-height: 4.8em;
+}
+.result strong {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 40rem) {
+  .records {
+    grid-template-columns: repeat(25, 1fr);
+    gap: 2px;
+  }
+  .result {
+    grid-template-columns: 1fr;
+    min-height: 8.5em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .records i {
+    transition: background-color 0.25s;
+  }
+}

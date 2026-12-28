@@ -1,0 +1,110 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar wrap">
+  <a class="name" href="#main">Mohamed Aziz Saidani</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero wrap">
+    <div class="intro">
+      <h1>I build software that an insurance brokerage works in every day.</h1>
+      <p class="lead">
+        I’m a software developer in Tunis with nearly four years of experience. I work mainly in
+        Angular and TypeScript, with Node.js and Firebase on the backend and Flutter for mobile.
+      </p>
+    </div>
+    <div class="demo">
+      <app-read-demo />
+      <p class="note">
+        This is a small demo with made-up records. It shows the kind of problem I worked on in a
+        real CRM, where screens were reading whole collections.
+      </p>
+    </div>
+  </section>
+
+  <section id="work" class="sheet yellow">
+    <div class="wrap">
+      <h2>Work</h2>
+      <p class="section-note">
+        The code belongs to the company, so I describe my part here instead of linking to it.
+      </p>
+      @for (project of projects; track project.title) {
+        <article class="project">
+          <div>
+            <h3>{{ project.title }}</h3>
+            <p class="status">{{ project.status }}</p>
+          </div>
+          <div>
+            <p>{{ project.summary }}</p>
+            <ul>
+              @for (item of project.work; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+            <p class="tech">Built with {{ project.tech }}.</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="experience" class="sheet white">
+    <div class="wrap columns">
+      <div>
+        <h2>Experience</h2>
+        <p class="section-note">
+          My title in all three roles is Software Developer. The two companies are related, and I
+          stayed on the same team.
+        </p>
+        <ol class="roles">
+          @for (role of roles; track role.from) {
+            <li>
+              <h3>{{ role.company }}</h3>
+              <p class="status">{{ role.from }} to {{ role.to }}</p>
+              <p>{{ role.summary }}</p>
+            </li>
+          }
+        </ol>
+        <h3>Education</h3>
+        <p>
+          Bachelor’s degree in Software Engineering, ISSAT Mateur, University of Carthage, 2019 to
+          2022.
+        </p>
+      </div>
+      <div>
+        <h2>Skills</h2>
+        <dl>
+          @for (group of skills; track group.name) {
+            <dt>{{ group.name }}</dt>
+            <dd>{{ group.items }}</dd>
+          }
+        </dl>
+        <h3>How I use AI</h3>
+        <p>
+          I work with Claude Code every day. I write the specifications, review the output and test
+          it, and I stay responsible for what goes to production. I made this site with it too.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="sheet pink">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="email">
+        <a href="mailto:mohamedazizsaidanidev&#64;gmail.com"
+          >mohamedazizsaidanidev&#64;<wbr />gmail.com</a
+        >
+      </p>
+      <p>
+        <a href="https://www.linkedin.com/in/mohamed-aziz-saidani" rel="noopener"
+          >Mohamed Aziz Saidani on LinkedIn</a
+        >
+      </p>
+    </div>
+  </section>
+</main>
