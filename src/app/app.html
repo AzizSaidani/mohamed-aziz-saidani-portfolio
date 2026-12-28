@@ -1,110 +1,132 @@
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar wrap">
-  <a class="name" href="#main">Mohamed Aziz Saidani</a>
-  <nav aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
 
-<main id="main" tabindex="-1">
-  <section class="hero wrap">
-    <div class="intro">
-      <h1>I build software that an insurance brokerage works in every day.</h1>
+<div class="hero">
+  <header class="bar wrap">
+    <a class="name" href="#main">Mohamed Aziz Saidani</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div id="main" class="wrap opening" tabindex="-1">
+    <div>
+      <h1><span>Hi, I’m Aziz. </span><span>I build web and mobile apps.</span></h1>
       <p class="lead">
-        I’m a software developer in Tunis with nearly four years of experience. I work mainly in
-        Angular and TypeScript, with Node.js and Firebase on the backend and Flutter for mobile.
+        I’m a software developer who works on the whole product: Angular on the frontend, Node.js
+        and Firebase on the backend, and Flutter for mobile.
+      </p>
+      <p class="actions">
+        <a class="action primary" href="#projects">See my projects</a>
+        <a class="action" href="#contact">Contact me</a>
       </p>
     </div>
-    <div class="demo">
-      <app-read-demo />
-      <p class="note">
-        This is a small demo with made-up records. It shows the kind of problem I worked on in a
-        real CRM, where screens were reading whole collections.
-      </p>
+    <div class="scene">
+      <app-mockup kind="clients" />
+      <app-mockup class="front" kind="signature" />
     </div>
+  </div>
+
+  <dl class="facts wrap">
+    @for (fact of facts; track fact.name) {
+      <div>
+        <dt>{{ fact.name }}</dt>
+        <dd>{{ fact.value }}</dd>
+      </div>
+    }
+  </dl>
+</div>
+
+<main>
+  <section id="projects" class="wrap">
+    <h2>Projects</h2>
+    <p class="intro">
+      These are company projects, so I can’t share the code. The pictures are simple drawings, not
+      real screens.
+    </p>
+    @for (project of projects; track project.title) {
+      <article class="project">
+        <div class="picture"><app-mockup [kind]="project.mockup" /></div>
+        <div>
+          <h3>{{ project.title }}</h3>
+          <p class="status">{{ project.status }}</p>
+          <p>{{ project.summary }}</p>
+          <ul class="work">
+            @for (item of project.work; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+          <ul class="tags" aria-label="Technologies">
+            @for (item of project.tech; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+      </article>
+    }
   </section>
 
-  <section id="work" class="sheet yellow">
+  <section id="skills" class="tinted">
     <div class="wrap">
-      <h2>Work</h2>
-      <p class="section-note">
-        The code belongs to the company, so I describe my part here instead of linking to it.
-      </p>
-      @for (project of projects; track project.title) {
-        <article class="project">
+      <h2>Skills</h2>
+      <div class="skills">
+        @for (group of skills; track group.name) {
           <div>
-            <h3>{{ project.title }}</h3>
-            <p class="status">{{ project.status }}</p>
-          </div>
-          <div>
-            <p>{{ project.summary }}</p>
-            <ul>
-              @for (item of project.work; track item) {
+            <h3>{{ group.name }}</h3>
+            <ul class="tags">
+              @for (item of group.items; track item) {
                 <li>{{ item }}</li>
               }
             </ul>
-            <p class="tech">Built with {{ project.tech }}.</p>
           </div>
-        </article>
+        }
+      </div>
+      <p class="ai">
+        I use AI tools every day to work faster. I review and test the result, and I stay
+        responsible for what goes to production.
+      </p>
+    </div>
+  </section>
+
+  <section id="experience" class="wrap experience">
+    <div>
+      <h2>Experience</h2>
+      <p>Software Developer in all three roles, at two related companies.</p>
+    </div>
+    <ol>
+      @for (role of roles; track role.period) {
+        <li>
+          <p class="period">{{ role.period }}</p>
+          <div>
+            <h3>{{ role.company }}</h3>
+            <p>{{ role.summary }}</p>
+          </div>
+        </li>
       }
-    </div>
-  </section>
-
-  <section id="experience" class="sheet white">
-    <div class="wrap columns">
-      <div>
-        <h2>Experience</h2>
-        <p class="section-note">
-          My title in all three roles is Software Developer. The two companies are related, and I
-          stayed on the same team.
-        </p>
-        <ol class="roles">
-          @for (role of roles; track role.from) {
-            <li>
-              <h3>{{ role.company }}</h3>
-              <p class="status">{{ role.from }} to {{ role.to }}</p>
-              <p>{{ role.summary }}</p>
-            </li>
-          }
-        </ol>
-        <h3>Education</h3>
-        <p>
-          Bachelor’s degree in Software Engineering, ISSAT Mateur, University of Carthage, 2019 to
-          2022.
-        </p>
-      </div>
-      <div>
-        <h2>Skills</h2>
-        <dl>
-          @for (group of skills; track group.name) {
-            <dt>{{ group.name }}</dt>
-            <dd>{{ group.items }}</dd>
-          }
-        </dl>
-        <h3>How I use AI</h3>
-        <p>
-          I work with Claude Code every day. I write the specifications, review the output and test
-          it, and I stay responsible for what goes to production. I made this site with it too.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="sheet pink">
-    <div class="wrap">
-      <h2>Contact</h2>
-      <p class="email">
-        <a href="mailto:mohamedazizsaidanidev&#64;gmail.com"
-          >mohamedazizsaidanidev&#64;<wbr />gmail.com</a
-        >
-      </p>
-      <p>
-        <a href="https://www.linkedin.com/in/mohamed-aziz-saidani" rel="noopener"
-          >Mohamed Aziz Saidani on LinkedIn</a
-        >
-      </p>
-    </div>
+      <li>
+        <p class="period">2019 to 2022</p>
+        <div>
+          <h3>Bachelor’s degree in Software Engineering</h3>
+          <p>ISSAT Mateur, University of Carthage</p>
+        </div>
+      </li>
+    </ol>
   </section>
 </main>
+
+<footer id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let’s talk</h2>
+    <p class="lead">Email is the best way to reach me.</p>
+    <p class="actions">
+      <a class="action primary" href="mailto:mohamedazizsaidanidev&#64;gmail.com"
+        >mohamedazizsaidanidev&#64;<wbr />gmail.com</a
+      >
+      <a class="action" href="https://www.linkedin.com/in/mohamed-aziz-saidani" rel="noopener"
+        >LinkedIn</a
+      >
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,79 @@
+@switch (kind()) {
+  @case ('clients') {
+    <div class="window">
+      <div class="top"><i></i><i></i><i></i></div>
+      <div class="split">
+        <div class="side"><b></b><b class="on"></b><b></b><b></b></div>
+        <div class="main">
+          <div class="row head"><strong>Clients</strong><span class="button">Add client</span></div>
+          @for (client of clients; track client.name) {
+            <div class="row">
+              <span class="avatar">{{ client.initials }}</span>
+              <span class="grow">{{ client.name }}</span>
+              <span class="pill" [class]="client.tone">{{ client.status }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+  @case ('inbox') {
+    <div class="window">
+      <div class="top"><i></i><i></i><i></i></div>
+      <div class="main">
+        <div class="row head">
+          <span class="avatar">LM</span>
+          <strong class="grow">Lina Morel</strong>
+          <span class="pill good">Gmail connected</span>
+        </div>
+        <p class="bubble">Hello, could you send me my new contract?</p>
+        <p class="bubble mine">Of course, here it is.</p>
+        <p class="bubble mine file"><span></span>Contract.pdf</p>
+        <div class="reply">Write a reply<span class="button">Send</span></div>
+      </div>
+    </div>
+  }
+  @case ('notifications') {
+    <div class="window">
+      <div class="top"><i></i><i></i><i></i></div>
+      <div class="main">
+        <div class="row head"><strong>Notifications</strong><span class="count">2</span></div>
+        @for (item of notifications; track item.title) {
+          <div class="row">
+            <span class="dot" [class.unread]="item.unread"></span>
+            <span class="grow" [class.strong]="item.unread">{{ item.title }}</span>
+            <span class="time">{{ item.time }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  }
+  @case ('identity') {
+    <div class="phone">
+      <strong>Check your identity</strong>
+      <div class="face">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="40" r="17" />
+          <path d="M18 88c3-20 16-28 32-28s29 8 32 28" />
+        </svg>
+      </div>
+      <span class="center">Face detected</span>
+      <span class="button wide">Continue</span>
+    </div>
+  }
+  @case ('signature') {
+    <div class="phone">
+      <strong>Sign here</strong>
+      <div class="lines"><b></b><b></b><b></b></div>
+      <div class="pad">
+        <svg viewBox="0 0 160 70">
+          <path
+            pathLength="1"
+            d="M10 52C24 20 36 6 40 14s-12 40-6 42 16-30 22-28-4 22 3 23 11-20 17-18-2 17 5 17 10-15 16-14 1 13 8 12 14-12 38-18"
+          />
+        </svg>
+      </div>
+      <span class="button wide">Sign document</span>
+    </div>
+  }
+}

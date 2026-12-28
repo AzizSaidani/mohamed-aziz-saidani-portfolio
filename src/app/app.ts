@@ -1,15 +1,16 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { PROJECTS, ROLES, SKILLS } from './content';
-import { ReadDemo } from './read-demo';
+import { FACTS, PROJECTS, ROLES, SKILLS } from './content';
+import { Mockup } from './mockup';
 
 @Component({
   selector: 'app-root',
-  imports: [ReadDemo],
+  imports: [Mockup],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
 })
 export class App {
+  protected readonly facts = FACTS;
   protected readonly projects = PROJECTS;
-  protected readonly roles = ROLES;
   protected readonly skills = SKILLS;
+  protected readonly roles = ROLES;
 }
